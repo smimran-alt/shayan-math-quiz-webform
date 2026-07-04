@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shayan Grade 8 Math Quiz</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <h1>Shayan Grade 8 Math Quiz</h1>
+    <p>External question bank, automatic grading, and result email support.</p>
+  </header>
+
+  <form name="quiz-result" method="POST" data-netlify="true" netlify-honeypot="bot-field" class="hidden-netlify-form">
+    <input type="hidden" name="form-name" value="quiz-result" />
+    <input name="bot-field" />
+    <input type="text" name="student_name" />
+    <input type="text" name="quiz_title" />
+    <input type="text" name="score" />
+    <input type="text" name="total_questions" />
+    <input type="text" name="percentage" />
+    <input type="text" name="submitted_at" />
+    <input type="text" name="parent_email" />
+    <textarea name="questions_to_review"></textarea>
+    <textarea name="result_summary"></textarea>
+    <textarea name="question_details"></textarea>
+  </form>
+
+  <main>
+    <section class="panel">
+      <div class="student-row">
+        <div>
+          <label for="studentName">Student name</label>
+          <input type="text" id="studentName" placeholder="Example: Shayan" />
+        </div>
+        <div class="actions" style="margin-top:0;">
+          <button onclick="startQuiz()" type="button">Start / Restart Quiz</button>
+          <a class="button-link secondary" href="questions.html" target="_blank">View Questions</a>
+        </div>
+      </div>
+
+      <div class="stats">
+        <div class="stat"><strong id="totalQuestions">0</strong><span>Questions</span></div>
+        <div class="stat"><strong id="answeredCount">0</strong><span>Answered</span></div>
+        <div class="stat"><strong id="scorePreview">0</strong><span>Current Score</span></div>
+        <div class="stat"><strong id="percentPreview">0%</strong><span>Percent</span></div>
+      </div>
+
+      <div class="notice">
+        Parent note: Questions are hosted in <strong>questions.json</strong>. Edit that file to change the quiz.
+      </div>
+    </section>
+
+    <form id="quizForm" class="panel" onsubmit="gradeQuiz(event)">
+      <div id="quizContainer">Loading questions...</div>
+      <div class="actions">
+        <button type="submit">Submit Quiz</button>
+        <button type="button" class="secondary" onclick="showAnswers()">Show Answers</button>
+        <button type="button" class="secondary" onclick="resetQuiz()">Clear Answers</button>
+      </div>
+      <div id="resultBox" class="result"></div>
+    </form>
+  </main>
+
+  <footer>
+    Quiz page: index.html | Question bank: questions.json | Parent email in config.js
+  </footer>
+
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
